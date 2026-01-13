@@ -1,7 +1,12 @@
+import os
+import sys
 from flask import Flask, render_template, request, jsonify
+
+# Ensure utils can be imported even when running from Render
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from utils.url_analyzer import analyze_url
 from utils.helpers import normalize_url
-import os
 
 app = Flask(__name__)
 
@@ -12,12 +17,12 @@ def index():
 @app.route('/analyze', methods=['POST'])
 def analyze():
     raw_url = request.form.get('url', '').strip()
-    
+
     if not raw_url:
         return jsonify({"error": "Please enter a URL"}), 400
-    
+
     url = normalize_url(raw_url)
-    
+
     try:
         result = analyze_url(url)
         return jsonify(result)
