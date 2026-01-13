@@ -1,0 +1,65 @@
+/* static/css/style.css */
+
+/* Additional custom styles beyond Tailwind */
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacOSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+}
+
+.container {
+    max-width: 900px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    border-color: #3b82f6;
+}
+
+.result-card {
+    transition: all 0.4s ease;
+    transform: translateY(10px);
+    opacity: 0;
+}
+
+#result:not(.hidden) .result-card {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Risk level badges */
+.risk-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.very-bad .risk-badge { background: #fee2e2; color: #b91c1c; }
+.bad       .risk-badge { background: #fef3c7; color: #c2410c; }
+.medium    .risk-badge { background: #fef9c3; color: #a16207; }
+.good      .risk-badge { background: #dcfce7; color: #15803d; }
+
+/* Detail items */
+.detail-item {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: white;
+    border-left: 4px solid #d1d5db;
+    transition: all 0.2s;
+}
+
+.detail-item.critical { border-left-color: #ef4444; background: #fef2f2; }
+.detail-item.high     { border-left-color: #f97316; }
+.detail-item.medium   { border-left-color: #eab308; }
+.detail-item.low      { border-left-color: #6b7280; }
+.detail-item.info     { border-left-color: #3b82f6; }
